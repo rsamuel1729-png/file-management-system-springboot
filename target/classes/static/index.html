@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBox - Secure File Management</title>
+    <meta name="description" content="Enterprise secure file management with AES-256-GCM encryption.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div id="app">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ── LOGIN ──────────────────────────────────────────────────────────── -->
+    <div id="login-view" class="view active-view">
+        <div class="login-container">
+            <div class="login-branding">
+                <div class="branding-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h1>SecureBox</h1>
+                <p>Enterprise-grade secure file management system. Protect your sensitive data with robust AES-256-GCM encryption and comprehensive access controls.</p>
+                <div class="branding-features">
+                    <span class="feature-tag"><i class="fa-solid fa-lock"></i> End-to-End Encryption</span>
+                    <span class="feature-tag"><i class="fa-solid fa-users"></i> Role-Based Access</span>
+                    <span class="feature-tag"><i class="fa-solid fa-bolt"></i> Fast & Secure</span>
+                </div>
+            </div>
+            <div class="login-form-section" id="form-container">
+                <!-- Welcome View -->
+                <div id="welcome-pane" style="text-align: center;">
+                    <h2>Welcome to SecureBox</h2>
+                    <p style="margin-bottom: 2rem;">Please select an option to continue</p>
+                    <button type="button" class="btn-primary" id="welcome-show-register" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-user-plus"></i> Create Account
+                    </button>
+                    <button type="button" class="btn-secondary" id="welcome-show-login" style="width: 100%;">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                    </button>
+                    <div class="login-footer" style="margin-top: 2rem;">
+                        <p style="opacity:0.7;">Default Admin: admin / admin123</p>
+                    </div>
+                </div>
+
+                <!-- Login View -->
+                <div id="login-pane" style="display:none; animation:fadeIn var(--transition-smooth);">
+                    <h2>Sign In</h2>
+                    <p>Access your secure files</p>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username" placeholder="Username" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Sign In</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    <div class="login-footer">
+                        <p><a href="#" class="back-to-welcome"><i class="fa-solid fa-arrow-left"></i> Back to Welcome</a></p>
+                    </div>
+                </div>
+
+                <!-- Register View -->
+                <div id="register-pane" style="display:none; animation:fadeIn var(--transition-smooth);">
+                    <h2>Create Account</h2>
+                    <p>Join SecureBox for enterprise-grade security</p>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input type="text" id="reg-fullname" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="reg-username" placeholder="Choose Username" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="reg-phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="reg-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="reg-password" placeholder="Create Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Sign Up</span>
+                            <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                    </form>
+                    <div class="login-footer">
+                        <p><a href="#" class="back-to-welcome"><i class="fa-solid fa-arrow-left"></i> Back to Welcome</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── DASHBOARD ───────────────────────────────────────────────────────── -->
+    <div id="dashboard-view" class="view">
+        <div class="glass-layout">
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h2>SecureBox</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <p class="nav-group-label">FILES</p>
+                    <ul>
+                        <li class="nav-item active" data-target="my-files-section"><i class="fa-solid fa-folder"></i> My Files</li>
+                        <li class="nav-item" data-target="upload-section"><i class="fa-solid fa-cloud-arrow-up"></i> Upload File</li>
+                    </ul>
+                    <p class="nav-group-label">ACCOUNT</p>
+                    <ul>
+                        <li class="nav-item" data-target="profile-section"><i class="fa-solid fa-circle-user"></i> My Profile</li>
+                        <li class="nav-item" data-target="access-section"><i class="fa-solid fa-key"></i> Access Control</li>
+                    </ul>
+                    <p class="nav-group-label" id="nav-label-system" style="display:none;">SYSTEM</p>
+                    <ul>
+                        <li class="nav-item" data-target="system-section" id="nav-system" style="display:none;"><i class="fa-solid fa-server"></i> System Status</li>
+                        <li class="nav-item" data-target="usermgr-section" id="nav-usermgr" style="display:none;"><i class="fa-solid fa-users-gear"></i> User Management</li>
+                        <li class="nav-item" data-target="encprofile-section" id="nav-enc" style="display:none;"><i class="fa-solid fa-shield"></i> Encryption Profile</li>
+                        <li class="nav-item" data-target="keymgr-section" id="nav-key" style="display:none;"><i class="fa-solid fa-key"></i> Key Manager</li>
+                        <li class="nav-item" data-target="filemgr-section" id="nav-fm" style="display:none;"><i class="fa-solid fa-boxes-stacked"></i> File Manager</li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4 id="user-display-name">User</h4>
+                            <span id="user-role">Role</span>
+                        </div>
+                    </div>
+                    <button id="btn-logout" class="btn-icon" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <header class="main-header">
+                    <h2 id="current-section-title">My Files</h2>
+                    <div class="header-actions">
+                        <button id="btn-refresh" class="btn-secondary">
+                            <i class="fa-solid fa-rotate-right"></i> Refresh
+                        </button>
+                    </div>
+                </header>
+
+                <div class="content-area">
+
+                    <!-- My Files -->
+                    <section id="my-files-section" class="content-section active-section">
+                        <div class="files-grid" id="files-grid"></div>
+                        <div id="no-files-message" class="empty-state" style="display:none;">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <h3>No files found</h3>
+                            <p>Upload some files to get started.</p>
+                        </div>
+                    </section>
+
+                    <!-- Upload -->
+                    <section id="upload-section" class="content-section">
+                        <div class="glass-card upload-card">
+                            <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload New File</h3>
+                            <div class="upload-tabs">
+                                <button class="upload-tab active" id="tab-text" onclick="switchUploadTab('text')">
+                                    <i class="fa-solid fa-keyboard"></i> Type Content
+                                </button>
+                                <button class="upload-tab" id="tab-disk" onclick="switchUploadTab('disk')">
+                                    <i class="fa-solid fa-hard-drive"></i> Read from Disk
+                                </button>
+                            </div>
+
+                            <!-- Text upload -->
+                            <form id="upload-form">
+                                <div class="input-group">
+                                    <i class="fa-solid fa-file-signature"></i>
+                                    <input type="text" id="upload-filename" placeholder="File name (e.g. report.txt)" required>
+                                </div>
+                                <div class="input-group textarea-group">
+                                    <i class="fa-solid fa-align-left"></i>
+                                    <textarea id="upload-content" placeholder="Enter file content here..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload to SecureBox
+                                </button>
+                            </form>
+
+                            <!-- Disk upload -->
+                            <form id="disk-upload-form" style="display:none;">
+                                <div class="disk-drop-zone" id="disk-drop-zone">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                    <p>Drag &amp; drop a file here</p>
+                                    <span>or</span>
+                                    <label class="btn-secondary" style="cursor:pointer;">
+                                        <i class="fa-solid fa-folder-open"></i> Browse File
+                                        <input type="file" id="disk-file-input" style="display:none;">
+                                    </label>
+                                    <p class="disk-filename" id="disk-selected-name"></p>
+                                </div>
+                                <button type="submit" class="btn-primary" style="margin-top:1rem;">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Selected File
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Profile -->
+                    <section id="profile-section" class="content-section">
+                        <div class="info-grid" id="profile-grid"></div>
+                    </section>
+
+                    <!-- Access Control -->
+                    <section id="access-section" class="content-section">
+                        <div class="glass-card mt-0" style="padding:1.5rem;">
+                            <h3><i class="fa-solid fa-key"></i> My Access Controls</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Access ID</th><th>File ID</th><th>Level</th>
+                                            <th>Read</th><th>Write</th><th>Delete</th><th>Share</th>
+                                            <th>Granted By</th><th>Status</th><th>Expiry</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="access-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- System Status (Admin) -->
+                    <section id="system-section" class="content-section">
+                        <div class="system-stats">
+                            <div class="stat-card">
+                                <i class="fa-solid fa-hard-drive"></i>
+                                <div><h4>Storage Used</h4><p id="stat-storage">0%</p></div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fa-solid fa-file"></i>
+                                <div><h4>Active Files</h4><p id="stat-files">0</p></div>
+                            </div>
+                        </div>
+                        <div class="glass-card mt-2" style="padding:1.5rem;">
+                            <h3><i class="fa-solid fa-list-check"></i> Audit Logs</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead><tr><th>Timestamp</th><th>Action</th><th>User ID</th><th>Details</th></tr></thead>
+                                    <tbody id="logs-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="glass-card mt-2" style="padding:1.5rem;">
+                            <h3><i class="fa-solid fa-users"></i> Session Logs</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead><tr><th>Login Time</th><th>Session ID</th><th>User ID</th><th>Status</th><th>IP Address</th><th>Device</th></tr></thead>
+                                    <tbody id="sessions-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Encryption Profile (Admin) -->
+                    <section id="encprofile-section" class="content-section">
+                        <div class="info-grid" id="encprofile-grid"></div>
+                    </section>
+
+                    <!-- Key Manager (Admin) -->
+                    <section id="keymgr-section" class="content-section">
+                        <div class="info-grid" id="keymgr-grid"></div>
+                    </section>
+
+                    <!-- File Manager Status (Admin) -->
+                    <section id="filemgr-section" class="content-section">
+                        <div class="info-grid" id="filemgr-grid"></div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ── MODALS ─────────────────────────────────────────────────────────── -->
+
+    <!-- File View Modal -->
+    <div id="file-modal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-filename">File Name</h3>
+                    <p id="modal-enc-badge" class="modal-badge" style="display:none;">
+                        <i class="fa-solid fa-lock"></i> AES-256-GCM Encrypted
+                    </p>
+                </div>
+                <button class="btn-icon close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="modal-tab active" id="tab-content-btn" onclick="switchModalTab('content')">
+                        <i class="fa-solid fa-file-lines"></i> Content
+                    </button>
+                    <button class="modal-tab" id="tab-meta-btn" onclick="switchModalTab('meta')">
+                        <i class="fa-solid fa-circle-info"></i> Metadata
+                    </button>
+                    <button class="modal-tab" id="tab-access-btn" onclick="switchModalTab('access')">
+                        <i class="fa-solid fa-key"></i> Access
+                    </button>
+                </div>
+                <div id="tab-content-panel">
+                    <pre id="modal-filecontent"></pre>
+                </div>
+                <div id="tab-meta-panel" style="display:none;">
+                    <div class="meta-grid" id="modal-meta-grid"></div>
+                </div>
+                <div id="tab-access-panel" style="display:none;">
+                    <div class="meta-grid" id="modal-access-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Prompt Modal -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content glass-card password-modal-card">
+            <div class="modal-header">
+                <div class="password-modal-icon" id="pw-modal-icon-wrap">
+                    <i id="password-modal-icon" class="fa-solid fa-lock"></i>
+                </div>
+                <h3 id="password-modal-title">Set Encryption Password</h3>
+                <button class="btn-icon close-password-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="password-modal-desc" class="password-modal-desc"></p>
+                <form id="password-form">
+                    <div class="input-group password-input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="crypto-password" placeholder="Enter password..." required autocomplete="new-password">
+                        <button type="button" class="toggle-pw-visibility btn-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength-bar" id="pw-strength-bar" style="display:none;">
+                        <div class="strength-fill" id="pw-strength-fill"></div>
+                    </div>
+                    <p class="strength-label" id="pw-strength-label"></p>
+                    <button type="submit" id="password-confirm-btn" class="btn-primary">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="password-confirm-label">Encrypt File</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script src="/js/app.js?v=2"></script>
+</body>
+</html>
